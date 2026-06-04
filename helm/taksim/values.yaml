@@ -1,0 +1,37 @@
+image:
+  registry: ghcr.io/example/taksim
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+serviceDefaults:
+  replicas: 1
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+config:
+  rabbitmqUrl: amqp://guest:guest@rabbitmq:5672/
+  redisUrl: redis://redis:6379/0
+  databaseUrl: postgresql://taksim:taksim@postgres:5432/taksim
+  otelEndpoint: http://otel-collector:4318
+
+services:
+  api-gateway:
+    port: 8000
+  auth-service:
+    port: 8001
+  ride-service:
+    port: 8002
+  location-service:
+    port: 8003
+  matching-service:
+    port: 8004
+  payment-service:
+    port: 8005
+  notification-service:
+    port: 8006
+

@@ -1,0 +1,5 @@
+CREATE SCHEMA IF NOT EXISTS auth_service;
+CREATE SCHEMA IF NOT EXISTS ride_service;
+CREATE SCHEMA IF NOT EXISTS location_service;
+CREATE SCHEMA IF NOT EXISTS payment_service;
+

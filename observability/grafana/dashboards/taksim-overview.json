@@ -1,0 +1,31 @@
+{
+  "title": "Taksim Overview",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Request Count",
+      "targets": [{"expr": "sum by (service) (request_count)"}],
+      "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8}
+    },
+    {
+      "type": "timeseries",
+      "title": "Error Count",
+      "targets": [{"expr": "sum by (service) (error_count)"}],
+      "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8}
+    },
+    {
+      "type": "timeseries",
+      "title": "Ride And Driver Metrics",
+      "targets": [
+        {"expr": "rides_created_total"},
+        {"expr": "active_drivers"},
+        {"expr": "matching_duration_seconds"}
+      ],
+      "gridPos": {"x": 0, "y": 8, "w": 24, "h": 8}
+    }
+  ]
+}
+
